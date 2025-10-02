@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Asesor & Facilitador de Comercio Exterior | Importaciones a Consumo</title>
+<meta name="description" content="Asesor y facilitador de comercio exterior. Acompañamiento integral para importaciones a consumo: clasificación arancelaria, costos, logística, aduanas y cumplimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep-olive:#42483F;
+  --soft-olive:#6B705C;
+  --sage:#92998D;
+  --accent:#aeaf5f;   /* acento mostaza-oliva */
+  --near-white:#F5F6F4;
+  --ink:#1F2320;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--near-white);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.header{background:var(--deep-olive);color:#fff;position:sticky;top:0;z-index:20}
+.header .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;gap:12px;align-items:center}
+.brand-logo{width:40px;height:40px;border-radius:50%;background:var(--accent)}
+.brand-title{font-family:Merriweather,serif;font-weight:700;letter-spacing:.5px}
+.nav a{margin-left:24px;opacity:.9}
+.nav a:hover{opacity:1}
+.cta{background:var(--accent);color:#222;padding:10px 16px;border-radius:8px;font-weight:700}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;padding:48px 0 24px}
+.hero-text h1{font-family:Merriweather,serif;font-size:42px;margin:0 0 16px}
+.hero-text p{font-size:18px;opacity:.9}
+.badges{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.badges span{background:#fff;border:1px solid #e8e8e8;border-left:4px solid var(--accent);padding:6px 10px;border-radius:8px;font-size:14px}
+.hero img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:8px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+
+/* Carousel */
+.carousel{position:relative;overflow:hidden;border-radius:16px}
+.carousel-track{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;height:420px;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.45));display:flex;align-items:flex-end}
+.slide .copy{color:#fff;padding:28px}
+.slide h3{margin:0 0 8px;font-size:28px;font-family:Merriweather,serif}
+.carousel .dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.carousel .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.carousel .dot.active{background:#fff}
+
+/* Sections */
+.section{padding:56px 0}
+.section h2{font-family:Merriweather,serif;font-size:32px;margin:0 0 8px}
+.section p.lead{color:#333;opacity:.85;max-width:840px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.card{background:#fff;border:1px solid #ececec;border-radius:16px;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card .body{padding:18px}
+.card h3{margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.kpis .kpi{background:var(--deep-olive);color:#fff;border-radius:14px;padding:18px;text-align:center}
+.kpi strong{font-size:28px;display:block}
+
+/* Timeline */
+.timeline{border-left:3px solid var(--soft-olive);margin-left:10px;padding-left:16px}
+.timeline .step{margin-bottom:16px}
+.timeline .step h4{margin:0}
+
+/* FAQ */
+details{background:#fff;border:1px solid #ececec;border-radius:12px;padding:14px;margin:8px 0}
+summary{font-weight:600;cursor:pointer}
+
+/* Contact */
+.form{background:#fff;border:1px solid #ececec;padding:20px;border-radius:16px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:block;font-size:14px;margin:8px 0 6px}
+.form input, .form textarea{width:100%;padding:12px;border:1px solid #dcdcdc;border-radius:10px;font:inherit}
+.form button{margin-top:14px}
+
+/* Location */
+.map-card{background:#fff;border:1px solid #ececec;border-radius:16px;overflow:hidden}
+.map-wrap{position:relative;width:100%}
+.map-wrap iframe{position:absolute;inset:0;border:0;width:100%;height:100%}
+.map-wide{max-width:1100px;margin:0 auto}   /* más ancho y centrado. sube a 1200px si quieres ocupar todo el container */
+.map-ratio-small{padding-bottom:36%}        /* controla la altura. sube 42–56% si quieres más alto */
+
+/* Botón del mapa más pequeño */
+.map-actions .btn.btn-sm{padding:8px 12px;font-size:14px;border-radius:8px}
+
+/* Footer */
+.footer{background:var(--deep-olive);color:#fff;padding:28px 0;margin-top:56px}
+.footer small{opacity:.75}
+
+/* Floating WhatsApp */
+.whatsapp-fab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:10px}
+.whatsapp-fab a{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;font-weight:800;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.whatsapp-fab .label{background:#fff;border:1px solid #e7e7e7;padding:10px 14px;border-radius:12px}
+
+/* Utils */
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;border:1px solid var(--deep-olive);background:var(--accent);color:#222;font-weight:700}
+.btn.ghost{background:transparent;color:var(--deep-olive)}
+.badge{display:inline-block;background:var(--accent);padding:6px 10px;border-radius:999px;font-weight:700}
+hr{border:none;border-top:1px solid #e9e9e9;margin:28px 0}
+
+/* Responsive */
+@media (max-width: 960px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .grid-3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .form .row{grid-template-columns:1fr}
+  .map-wide{max-width:100%}
+  .map-ratio-small{padding-bottom:48%}
+}
+/* Variante “primaria” (la que ya tienes) usa --accent */
+.btn.primary{ background:var(--accent); color:#222; border:1px solid var(--deep-olive); }
+
+/* Variante contorno/ghost */
+.btn.outline{ background:transparent; color:var(--deep-olive); border:1px solid var(--deep-olive); }
+
+/* Variante verde tipo Maps */
+.btn.maps{ background:#1a73e8; color:#fff; border:1px solid #1a73e8; }
+
+/* Hover sutil */
+.btn:hover{ filter:brightness(0.96); }
+
+.btn,
+.btn:focus,
+.btn:active {
+  border: none !important;      /* elimina el borde negro */
+  outline: none !important;     /* elimina el contorno de enfoque por defecto */
+  box-shadow: none !important;  /* por si el navegador aplica sombra */
+}
+
+/* Mantén accesibilidad: enfoque sutil cuando se navega con teclado */
+.btn:focus-visible {
+  outline: 2px solid rgba(26,115,232,.9); /* cambia el color si quieres */
+  outline-offset: 2px;
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container bar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">Giovanni Iturburu</div>
+        <small style="opacity:.8">Asesor & Facilitador de Comercio Exterior</small>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#por-que">Por qué elegirnos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto" class="cta">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="container hero">
+    <div class="hero-text">
+      <span class="badge">Formal — Confiable — Preciso</span>
+      <h1>Asesoría en Importaciones a Consumo con Enfoque en Cumplimiento y Eficiencia</h1>
+      <p>Te acompañamos de principio a fin: análisis arancelario, estimación de costos, negociación con proveedores, logística internacional y desaduanización. Operamos con protocolos de compliance y trazabilidad documental para que importes con seguridad.</p>
+      <div class="badges">
+        <span>Clasificación arancelaria</span>
+        <span>Estructura de costos (Incoterms)</span>
+        <span>Vistos buenos & permisos</span>
+        <span>Due diligence de proveedores</span>
+      </div>
+      <div style="margin-top:18px">
+        <a class="btn" href="#contacto">Solicitar diagnóstico</a>
+        <a class="btn ghost" href="https://wa.me/593999825876" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <img src="assets/hero.jpg" alt="Consultoría formal en comercio exterior">
+  </section>
+
+  <!-- CARRUSEL -->
+  <section class="section container" id="carrusel">
+    <div class="carousel" aria-label="Casos de uso">
+      <div class="carousel-track">
+        <div class="slide">
+          <img src="assets/carousel1.jpg" alt="Estrategia de importación a consumo">
+          <div class="overlay"><div class="copy"><h3>Estrategia de Importación</h3><p>Evaluamos escenarios CIF/FOB, optimizamos embalajes y calendarizamos arribos para reducir costos.</p></div></div>
+        </div>
+        <div class="slide">
+          <img src="assets/carousel2.jpg" alt="Gestión logística y aduanas">
+          <div class="overlay"><div class="copy"><h3>Logística & Aduanas</h3><p>Coordinación con forwarders y agentes de aduana. Gestión de vistos buenos y aforos.</p></div></div>
+        </div>
+        <div class="slide">
+          <img src="assets/carousel3.jpg" alt="Control de proveedores internacionales">
+          <div class="overlay"><div class="copy"><h3>Control de Proveedores</h3><p>Due diligence legal y financiero. Verificación de calidad y cumplimiento normativo.</p></div></div>
+        </div>
+      </div>
+      <div class="dots" role="tablist" aria-label="Navegación de carrusel">
+        <div class="dot active" role="tab" aria-selected="true" aria-controls="slide1"></div>
+        <div class="dot" role="tab" aria-selected="false" aria-controls="slide2"></div>
+        <div class="dot" role="tab" aria-selected="false" aria-controls="slide3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section container" id="servicios">
+    <h2>Servicios Clave</h2>
+    <p class="lead">Soluciones integrales, formales y medibles orientadas a importadores nuevos y consolidados.</p>
+    <div class="grid-3">
+      <article class="card">
+        <img src="assets/feature1.jpg" alt="Due diligence de proveedor">
+        <div class="body">
+          <h3>Due Diligence & Sourcing</h3>
+          <p>Validación documental, reputacional y técnica de proveedores. Auditoría de fábricas y control de muestras.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/feature2.jpg" alt="Clasificación arancelaria y regulaciones">
+        <div class="body">
+          <h3>Clasificación & Regulaciones</h3>
+          <p>Determinación de subpartida arancelaria, RIGE, vistos buenos, restricciones y requisitos de etiquetado.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/feature3.jpg" alt="Costeo y logística de importación">
+        <div class="body">
+          <h3>Costeo & Logística</h3>
+          <p>Estructura de costos (FOB, Flete, Seguro), Incoterms, simulación de tributos y optimización de ruta.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><strong>98.7%</strong>Operaciones sin observaciones</div>
+      <div class="kpi"><strong>&lt;48h</strong>Respuesta técnica a consultas</div>
+      <div class="kpi"><strong>+120</strong>SKUs clasificados anualmente</div>
+      <div class="kpi"><strong>15%</strong>Ahorro promedio en logística</div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section container" id="proceso">
+    <h2>Proceso de Trabajo</h2>
+    <p class="lead">Metodología clara y verificable, con hitos y entregables.</p>
+    <div class="timeline">
+      <div class="step">
+        <h4>1. Diagnóstico & Viabilidad</h4>
+        <p>Revisión del producto, normativa aplicable, HS Code y riesgos. Estimación preliminar de costos a consumo.</p>
+      </div>
+      <div class="step">
+        <h4>2. Estructura & Contratos</h4>
+        <p>Definición de Incoterm, términos de pago, QC y SLA con proveedor. Gestión de muestras y pre-inspecciones.</p>
+      </div>
+      <div class="step">
+        <h4>3. Logística Internacional</h4>
+        <p>Booking, embalajes, seguros y coordinación de documentos (CI, PL, BL/AWB, COO, certificados).</p>
+      </div>
+      <div class="step">
+        <h4>4. Nacionalización</h4>
+        <p>Canal con agente de aduana, aforo, tributos, vistos buenos y retiro. Cierre con costeo real y KPIs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ -->
+  <section class="section container" id="por-que">
+    <h2>¿Por qué elegirnos?</h2>
+    <ul>
+      <li>Rigor técnico con lenguaje claro y reportes ejecutivos.</li>
+      <li>Compliance y trazabilidad documental en cada fase.</li>
+      <li>Enfoque en ahorro total de la importación, no solo flete.</li>
+      <li>Atención directa por consultor senior y red de partners.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section container" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Qué incluye un diagnóstico de importación a consumo?</summary>
+      <p>Incluye propuesta de subpartida, regulaciones, estimación tributaria, costos logísticos estimados y riesgos.</p>
+    </details>
+    <details>
+      <summary>¿Trabajan con cualquier sector?</summary>
+      <p>Atendemos bienes de consumo y materias primas, excluyendo mercancías restringidas o peligrosas sin permisos.</p>
+    </details>
+    <details>
+      <summary>¿Cómo cotizan el servicio?</summary>
+      <p>Tarifa por producto/HS y honorarios variables por operación cerrada, transparentes desde el inicio.</p>
+    </details>
+  </section>
+
+  <!-- UBICACIÓN (más ancho y botón más pequeño) -->
+  <section class="section container" id="ubicacion">
+    <h2>Ubicación</h2>
+    <p class="lead">Atendemos de forma remota y presencial con cita. Abajo verás nuestra ubicación exacta.</p>
+    <div class="map-card map-wide">
+      <div class="map-wrap map-ratio-small">
+        <!-- Coordenadas precisas: -2.153500, -79.887806 / zoom 17 -->
+        <iframe
+          title="Ubicación exacta"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=-2.153500,-79.887806&z=17&output=embed">
+        </iframe>
+      </div>
+      <div class="map-actions">
+        <a class="btn btn-sm" href="https://www.google.com/maps?q=-2.153500,-79.887806" target="_blank" rel="noopener">
+          Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section container" id="contacto">
+    <h2>Más información</h2>
+    <p class="lead">Completa tus datos y te contactaremos. Al enviar, se abrirá WhatsApp con tu información precargada.</p>
+    <form class="form" id="waForm">
+      <div class="row">
+        <div>
+          <label for="nombres">Nombres</label>
+          <input id="nombres" name="nombres" placeholder="Tu nombre" required>
+        </div>
+        <div>
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" name="apellidos" placeholder="Tus apellidos" required>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="ubicacionFrm">Ubicación</label>
+          <input id="ubicacionFrm" name="ubicacionFrm" placeholder="Ciudad / País">
+        </div>
+        <div>
+          <label for="telefono">Número de teléfono</label>
+          <input id="telefono" name="telefono" placeholder="+593 ..." inputmode="tel">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" placeholder="tucorreo@dominio.com">
+        </div>
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <input id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu requerimiento">
+        </div>
+      </div>
+      <button class="btn" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center">
+      <div>
+        <strong>Giovanni Iturburu</strong><br>
+        <small>Asesor y Facilitador de Comercio Exterior — Importaciones a consumo</small>
+      </div>
+      <div>
+        <small>WhatsApp: +593 99 982 5876 · Correo: giovany1972@hotmail.com</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="whatsapp-fab" aria-label="Contactar por WhatsApp">
+  <div class="label">¿Listo para importar? Hablemos.</div>
+  <a href="https://wa.me/593999825876" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">✆</a>
+</div>
+
+<script>
+// Carrusel
+(function(){
+  const track = document.querySelector('.carousel-track');
+  const dots = Array.from(document.querySelectorAll('.carousel .dot'));
+  let index = 0;
+  function go(i){
+    index = (i + dots.length) % dots.length;
+    track.style.transform = `translateX(-${index*100}%)`;
+    dots.forEach((d,k)=>d.classList.toggle('active', k===index));
+  }
+  dots.forEach((d,i)=>d.addEventListener('click', ()=>go(i)));
+  setInterval(()=>go(index+1), 6000);
+})();
+
+// WhatsApp (formulario)
+const form = document.getElementById('waForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const nombres = document.getElementById('nombres').value.trim();
+  const apellidos = document.getElementById('apellidos').value.trim();
+  const ubicacion = document.getElementById('ubicacionFrm').value.trim();
+  const telefono = document.getElementById('telefono').value.trim();
+  const correo = document.getElementById('correo').value.trim();
+  const mensaje = document.getElementById('mensaje').value.trim();
+
+  const body = `Hola, soy ${nombres} ${apellidos}.
+Ubicación: ${ubicacion}
+Teléfono: ${telefono}
+Correo: ${correo}
+Requerimiento: ${mensaje}`;
+  const url = `https://wa.me/593999825876?text=${encodeURIComponent(body)}`;
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
